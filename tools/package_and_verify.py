@@ -13,7 +13,6 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SKILL_DIR = REPO_ROOT / "customer-intel-digest"
 DIST_DIR = REPO_ROOT / "dist"
-ZIP_PATH = DIST_DIR / "customer-intel-digest.zip"
 
 EXPECTED_FILES = {
     "SKILL.md",
@@ -98,13 +97,20 @@ def main() -> int:
     # 3. SKILL.md Frontmatter check
     skill_md = (SKILL_DIR / "SKILL.md").read_text(encoding="utf-8")
     fm_match = re.match(r"^---\n(.*?)\n---\n", skill_md, re.DOTALL)
+    skill_version = "2.0.0"
     if not fm_match:
         fail("SKILL.md missing valid YAML frontmatter delimited by ---")
     else:
         fm = fm_match.group(1)
+        ver_match = re.search(r"^version:\s*([^\s]+)\s*$", fm, re.MULTILINE)
+        if ver_match:
+            skill_version = ver_match.group(1).strip('"\'')
+        else:
+            fail("Frontmatter missing version field")
+
         required_keys = [
             "name: customer-intel-digest",
-            "version: 2.0.0",
+            f"version: {skill_version}",
             'author: "Steven的能量场"',
             "display_name:",
             "display_name_en:",
@@ -122,8 +128,17 @@ def main() -> int:
         if "agent_created" in fm:
             fail("Frontmatter still contains internal draft flag 'agent_created'")
             fm_err = True
+
+        # WorkBuddy Open Platform parser limit: examples_zh & examples_en <= 3 items each
+        for ex_key in ("examples_zh", "examples_en"):
+            sec = re.search(rf"^{ex_key}:\s*\n((?:\s+-\s+.*\n?)*)", fm, re.MULTILINE)
+            items = re.findall(r"^\s+-\s+", sec.group(1), re.MULTILINE) if sec else []
+            if not (1 <= len(items) <= 3):
+                fail(f"Frontmatter '{ex_key}' must have 1-3 items (WorkBuddy limit <= 3), found {len(items)}")
+                fm_err = True
+
         if not fm_err:
-            ok('SKILL.md frontmatter verified (author="Steven的能量场", v2.0.0, examples included, no agent_created)')
+            ok(f'SKILL.md frontmatter verified (author="Steven的能量场", v{skill_version}, examples <= 3, no agent_created)')
 
     # 4. Cross-file reference check
     refs_in_skill = set(re.findall(r"@((?:references|assets)/[A-Za-z0-9_./-]+)", skill_md))
@@ -167,20 +182,21 @@ def main() -> int:
     except Exception as exc:
         fail(f"Invalid JSON or schema in customers.example.json: {exc}")
 
-    # 7. Package deterministic clean ZIP for WorkBuddy Open Platform
+    # 7. Package deterministic clean ZIP with version in filename for WorkBuddy Open Platform
     DIST_DIR.mkdir(parents=True, exist_ok=True)
-    if ZIP_PATH.exists():
-        ZIP_PATH.unlink()
+    for old_zip in DIST_DIR.glob("customer-intel-digest*.zip"):
+        old_zip.unlink()
 
-    with zipfile.ZipFile(ZIP_PATH, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+    zip_path = DIST_DIR / f"customer-intel-digest-v{skill_version}.zip"
+    with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
         for rel in sorted(actual_files):
             zf.write(SKILL_DIR / rel, arcname=f"customer-intel-digest/{rel}")
 
-    with zipfile.ZipFile(ZIP_PATH, "r") as zf:
+    with zipfile.ZipFile(zip_path, "r") as zf:
         zfiles = {zi.filename for zi in zf.infolist() if not zi.is_dir()}
         expected_zfiles = {f"customer-intel-digest/{f}" for f in EXPECTED_FILES}
         if zfiles == expected_zfiles:
-            ok(f"ZIP archive {ZIP_PATH.relative_to(REPO_ROOT)} contains exact 6 clean files under 'customer-intel-digest/'")
+            ok(f"ZIP archive {zip_path.relative_to(REPO_ROOT)} contains exact 6 clean files under 'customer-intel-digest/'")
         else:
             fail(f"ZIP archive mismatch. Expected {sorted(expected_zfiles)}, got {sorted(zfiles)}")
 
@@ -188,7 +204,7 @@ def main() -> int:
         print(f"\nVerification FAILED with {len(errors)} error(s).")
         return 1
 
-    print("\nALL CHECKS PASSED (v2.0.0 READY FOR WORKBUDDY MARKETPLACE)")
+    print(f"\nALL CHECKS PASSED (v{skill_version} READY FOR WORKBUDDY MARKETPLACE)")
     return 0
 
 

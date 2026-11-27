@@ -133,7 +133,7 @@ WorkBuddy-skill-customer-intel-digest/
    ```bash
    python3 tools/package_and_verify.py
    ```
-2. 在 WorkBuddy 中点击 **添加技能（Add Skill）→ 上传技能（Upload Skill）**，选择生成的 `dist/customer-intel-digest.zip`（或直接选择 `customer-intel-digest/` 文件夹）。
+2. 在 WorkBuddy 中点击 **添加技能（Add Skill）→ 上传技能（Upload Skill）**，选择生成的 `dist/customer-intel-digest-v2.0.0.zip`（或直接选择 `customer-intel-digest/` 文件夹）。
 
 #### 方式二：常用对话指令示例
 
@@ -190,7 +190,7 @@ WorkBuddy-skill-customer-intel-digest/
 python3 tools/package_and_verify.py
 ```
 
-Upload the generated `dist/customer-intel-digest.zip` (or import the `customer-intel-digest/` folder directly) via WorkBuddy **Add Skill → Upload Skill**.
+Upload the generated `dist/customer-intel-digest-v2.0.0.zip` (or import the `customer-intel-digest/` folder directly) via WorkBuddy **Add Skill → Upload Skill**.
 
 #### 2. Example Prompts
 

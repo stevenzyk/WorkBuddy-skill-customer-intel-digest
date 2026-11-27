@@ -11,12 +11,10 @@ examples_zh:
   - "帮我添加监控客户：万胜智能，重点关注招投标和扩产动态"
   - "生成今日所有监控客户的情报日报，并结合我方产品提炼商机"
   - "追踪某省能源集团最近7天的招标公告和竞品动作"
-  - "查看我当前监控了哪些客户，并配置我方的主营产品信息"
 examples_en:
   - "Add customer Wansheng Smart to my watchlist, focusing on tenders and expansion news"
   - "Generate today's customer intelligence digest and highlight actionable sales leads"
   - "Track bidding announcements and competitor moves for Provincial Energy Group over the past 7 days"
-  - "Show my current monitored customers and update our product offerings"
 ---
 
 # 客户行业动态与项目信息自动抓取摘要（v2.0）
