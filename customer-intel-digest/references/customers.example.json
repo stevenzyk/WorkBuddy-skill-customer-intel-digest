@@ -1,0 +1,67 @@
+{
+  "version": 2,
+  "last_updated": "2026-11-27",
+  "our_context": {
+    "company_name": "示例数智科技（请替换为贵司名称）",
+    "offerings": [
+      "MES制造执行系统",
+      "工业互联网平台",
+      "设备预测性维护与能耗管理"
+    ],
+    "ideal_signals": [
+      "新建工厂/产业园扩产",
+      "数字化车间/智能制造招标",
+      "大额订单交付排产压力",
+      "CIO/制造副总履新"
+    ],
+    "alert_amount_threshold_wan": 500
+  },
+  "customers": [
+    {
+      "name": "示例智造股份",
+      "full_name": "浙江示例智能制造股份有限公司",
+      "aliases": ["示例智造"],
+      "industry": "电力设备 / 智能仪表",
+      "city": "台州",
+      "listed": true,
+      "stock_code": "300000.SZ",
+      "priority": "high",
+      "keywords": ["数字化转型", "智能工厂", "MES", "产线扩建"],
+      "alert_keywords": ["智能电表产业园", "二期扩建"],
+      "watch_targets": {
+        "official_site": "https://www.example-mfg.com",
+        "news_url": "https://www.example-mfg.com/news",
+        "wechat_accounts": ["示例智造官方"],
+        "competitors": ["某竞品A", "某竞品B"]
+      },
+      "internal_sources": {
+        "enabled": false,
+        "queries": ["客户档案/示例智造股份"]
+      },
+      "notes": "重点突破客户，关注新园区封顶后的产线软件招标（此为结构示例，请勿直接用于抓取）"
+    },
+    {
+      "name": "示例省能源集团",
+      "full_name": "某省综合能源投资集团有限公司",
+      "aliases": ["省能源投"],
+      "industry": "能源电力 / 新能源储能",
+      "city": "杭州",
+      "listed": false,
+      "stock_code": "",
+      "priority": "medium",
+      "keywords": ["储能电站", "光伏并网", "EPC招标", "集控中心", "能耗平台"],
+      "alert_keywords": ["集控平台招标"],
+      "watch_targets": {
+        "official_site": "https://www.example-energy.com",
+        "news_url": "",
+        "wechat_accounts": ["某省能源集团"],
+        "competitors": ["某竞品C"]
+      },
+      "internal_sources": {
+        "enabled": false,
+        "queries": []
+      },
+      "notes": "省属国企，重点盯下属新能源子公司招标公示（此为结构示例，请勿直接用于抓取）"
+    }
+  ]
+}
